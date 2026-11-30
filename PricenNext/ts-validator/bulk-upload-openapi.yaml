@@ -1086,7 +1086,7 @@ components:
           type: string
           description: Zone within the region where the store is located
           example: 'West Coast'
-        additionalAttributes:
+        additionalProperties:
           type: object
           additionalProperties: true
           description: Additional attributes related to the store
