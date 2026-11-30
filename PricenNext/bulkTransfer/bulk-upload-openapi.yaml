@@ -1288,7 +1288,7 @@ components:
           example: ['Acme Store #1', 'Acme Online Store']
           items:
             type: string
-        additionalAttributes:
+        additionalProperties:
           type: object
           additionalProperties: true
           description: Additional attributes related to the store
