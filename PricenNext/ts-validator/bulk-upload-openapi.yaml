@@ -336,8 +336,14 @@ paths:
               properties:
                 supplements:
                   type: string
-                  description: Type of supplemental data to upload
-                  enum: ["products", "orders"]
+                  description: >
+                    Type of supplemental data to upload. `products`: each line is a SupplementalData
+                    object. `orders`: each line is a SupplementalData object for orders.
+                    `storeProducts`: each line is a StoreProduct object (gid and storeId required),
+                    whose values override that product in that store only. Store product data is
+                    kept apart from product data: its sources, their settings and their uploads are
+                    separate, even when a source name is the same.
+                  enum: ["products", "orders", "storeProducts"]
                   example: "products"
                 dataSetName:
                   type: string
@@ -383,7 +389,7 @@ paths:
                     example: "EhpTQixbAi0EMvg="
                   error:
                     type: string
-                    example: "Error in input. AccountId: 123, errors: Missing supplements, Invalid supplements. Must be one of products, orders, Missing dataSetName"
+                    example: "Error in input. AccountId: 123, errors: Missing supplements, Invalid supplements. Must be one of products, orders, storeProducts, Missing dataSetName"
       security:
         - NextExternalLambdaTokenAuthorizer: []
   /pricesuggestions/get-queue-and-credentials:
@@ -1251,11 +1257,6 @@ components:
           description: Any and all other currencies and prices that the product may be sold at
           items:
             $ref: '#/components/schemas/AlternativePrice'
-        storeProducts:
-          type: array
-          description: Store specific overriding values for this product. Each item must include gid and storeId, where gid matches the gid of this supplemental data row and storeId matches the storeId in the Store object
-          items:
-            $ref: '#/components/schemas/StoreProduct'
         additionalProperties:
           type: object
           additionalProperties: true
