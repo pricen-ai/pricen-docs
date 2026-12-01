@@ -1512,6 +1512,11 @@ components:
           description: Any and all other currencies and prices that the product may be sold at
           items:
             $ref: '#/components/schemas/AlternativePrice'
+        storeProducts:
+          type: array
+          description: Store specific overriding values for this product. Each item must include gid and storeId, where gid matches the gid of this supplemental data row and storeId matches the storeId in the Store object
+          items:
+            $ref: '#/components/schemas/StoreProduct'
         additionalProperties:
           type: object
           additionalProperties: true
