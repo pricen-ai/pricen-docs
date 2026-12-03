@@ -463,7 +463,7 @@ components:
       in: "header"
   schemas:
     OrderLineItem:
-      description: Send all orders to be updated in a jsonl file, where each json item is in its own row. Send orders in complete store-days. For every store (soldFrom) and date in a file, include all of that store's orders for that date. The date is the date part of createdAt as you send it. Each store-date in a file replaces what Pricen holds for that store and date, and the store-dates a file does not contain are left as they are. So an order that reaches you late for an earlier day must be sent together with all the other orders of its store for that day, because sent alone it replaces them. Meaning, if you send one order from store 1001 for 2025-01-17, you must send all orders of store 1001 for 2025-01-17.
+      description: Send all orders to be updated in a jsonl file, where each json item is in its own row. Send orders in complete store-days. For every store (soldFrom) and date in a file, include all of that store's orders for that date. The date is the date part of createdAt as you send it. Each store-date in a file replaces what Pricen holds for that store and date, and the store-dates a file does not contain are left as they are. So an order that reaches you late for an earlier day must be sent together with all the other orders of its store for that day, because sent alone it replaces them. Meaning, if you send one order from store 1001 for 2025-01-17, you must send all orders of store 1001 for 2025-01-17. An account without stores sends complete days instead. Each date in its file replaces all of the account's orders of that date, so the file must hold every order of each date it contains, whatever the soldFrom.
       type: object
       required:
         - soldFrom
