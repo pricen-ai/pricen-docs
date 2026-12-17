@@ -686,6 +686,11 @@ components:
         onSale:
           type: boolean
           description: if the product is on sale send true. Otherwise it's considered false
+        isBasePrice:
+          type: boolean
+          nullable: true
+          description: Send true if price is only a base price, not a price you have actually set for the product, and Pricen should calculate the optimal price for it. Otherwise it's considered false
+          example: true
           
         dateForPrice:
           type: string
@@ -907,6 +912,11 @@ components:
           description: Indicates if the product is available for purchase
           nullable: true
           example: true
+        isSubstitute:
+          type: boolean
+          nullable: true
+          description: Send true if the competitor product is a substitute for the product rather than the same product. Otherwise it's considered false
+          example: false
         packageSize:
           type: number
           format: double
@@ -1099,6 +1109,11 @@ components:
           type: boolean
           description: If the product is on sale send true. Otherwise it's considered false
           example: true
+        isBasePrice:
+          type: boolean
+          nullable: true
+          description: Send true if price is only a base price, not a price you have actually set for the product, and Pricen should calculate the optimal price for it. Otherwise it's considered false
+          example: true
         tags:
           type: array
           description: Possible tags to help with grouping, searching and sorting
@@ -1240,7 +1255,17 @@ components:
           nullable: true
           description: If this price applies to a specific store, send the storeId here. Otherwise leave it empty. Must match the storeId in the Store object
           example: 'acme-se-online'
-    
+        dateForPrice:
+          type: string
+          nullable: true
+          description: ISO Date for this price, if it differs from the dateForPrice of the item itself. Otherwise leave it empty
+          example: '2025-01-17'
+        availability:
+          type: boolean
+          nullable: true
+          description: Indicates if the product is available for purchase at this price
+          example: true
+
     Store:
       description: Send all store data to be updated in a jsonl file, where each json item is in its own row
       type: object
